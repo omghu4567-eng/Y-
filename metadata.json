@@ -1,0 +1,8 @@
+{
+  "name": "Y的个人网站",
+  "description": "A personal showcase portfolio with a modern gothic aesthetic, supporting multi-language content and media uploads.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone"
+  ]
+}

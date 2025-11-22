@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Y的个人网站</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Playfair Display', 'serif'],
+              display: ['Cinzel', 'serif'],
+              mono: ['Share Tech Mono', 'monospace'],
+            },
+            colors: {
+              goth: {
+                black: '#0a0b0c',      // Deepest black/blue
+                charcoal: '#131516',   // Main BG
+                panel: '#1c1f21',      // Panels
+                border: '#2D4A49',     // Oxidized Teal (Darker)
+                text: '#E4E4E7',       // Zinc 200
+                teal: '#3E6B6A',       // Visible Teal
+                lavender: '#DCD0FF',   // Ghost Lavender
+                accent: '#3E6B6A',     
+                muted: '#586e75',      
+                gold: '#C5A059',       // Re-introducing a subtle gold for luxury
+              }
+            },
+            backgroundImage: {
+              'noise': "url(\"data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E\")",
+              'spotlight': 'radial-gradient(circle at 50% 30%, rgba(45, 74, 73, 0.15) 0%, rgba(19, 21, 22, 0) 70%)',
+            },
+            animation: {
+                'spin-slow': 'spin 20s linear infinite',
+                'reverse-spin': 'spin 15s linear infinite reverse',
+                'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'glitch': 'glitch 1s linear infinite',
+                'sheen': 'sheen 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards',
+                'float': 'float 15s linear infinite',
+                'marquee': 'marquee 30s linear infinite',
+            },
+            keyframes: {
+                glitch: {
+                    '2%, 64%': { transform: 'translate(2px,0) skew(0deg)' },
+                    '4%, 60%': { transform: 'translate(-2px,0) skew(0deg)' },
+                    '62%': { transform: 'translate(0,0) skew(5deg)' },
+                },
+                sheen: {
+                    '0%': { transform: 'skewX(-25deg) translateX(-200%)', opacity: '0' },
+                    '10%': { opacity: '0.5' },
+                    '100%': { transform: 'skewX(-25deg) translateX(200%)', opacity: '0' },
+                },
+                float: {
+                    '0%': { transform: 'translateY(100vh) scale(0)', opacity: '0' },
+                    '20%': { opacity: '0.6' },
+                    '80%': { opacity: '0.6' },
+                    '100%': { transform: 'translateY(-10vh) scale(1)', opacity: '0' },
+                },
+                marquee: {
+                    '0%': { transform: 'translateX(0%)' },
+                    '100%': { transform: 'translateX(-50%)' },
+                }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 4px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #131516; 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #2D4A49; 
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #DCD0FF; 
+      }
+      
+      body {
+        background-color: #131516;
+        color: #d4d4d8;
+        overflow-x: hidden;
+      }
+      
+      .bg-scanlines {
+        background: repeating-linear-gradient(
+          to bottom,
+          transparent 0%,
+          rgba(0, 0, 0, 0.3) 50%,
+          transparent 100%
+        );
+        background-size: 100% 4px;
+      }
+
+      .text-glow {
+        text-shadow: 0 0 10px rgba(220, 208, 255, 0.3);
+      }
+      
+      .border-glow {
+        box-shadow: 0 0 15px rgba(62, 107, 106, 0.2);
+      }
+
+      .goth-border-gold {
+          border: 1px solid #2D4A49;
+          box-shadow: 0 0 0 1px #0a0b0c, 0 0 0 3px #2D4A49;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^12.23.24",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
+    "vite": "https://aistudiocdn.com/vite@^7.2.4"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-noise bg-spotlight min-h-screen relative selection:bg-goth-lavender selection:text-goth-black">
+    <div class="fixed inset-0 pointer-events-none bg-scanlines opacity-10 z-0"></div>
+    <div id="root" class="relative z-10"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
